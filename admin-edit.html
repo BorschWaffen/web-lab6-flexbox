@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Редагування картки елемента каталогу фільмів та серіалів.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <title>Редагування: Дюна: Частина друга — Адміністрування</title>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <p class="site-header__brand">Каталог фільмів та серіалів</p>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <form class="header-search" action="index.html" method="get" role="search">
+      <label class="visually-hidden" for="header-search-input">Швидкий пошук у каталозі</label>
+      <input class="header-search__input" id="header-search-input" name="q" type="search" placeholder="Пошук фільму або серіалу">
+      <button class="button button--primary" type="submit">Знайти</button>
+    </form>
+  </header>
+
+  <main class="page-main" id="main-content">
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item"><a href="admin.html">Адміністрування</a></li>
+        <li class="breadcrumbs__item" aria-current="page">Редагування: Дюна: Частина друга</li>
+      </ol>
+    </nav>
+
+    <p><a href="admin.html">← Повернутися до адміністрування</a></p>
+
+    <h1>Редагування: Дюна: Частина друга</h1>
+
+    <section class="content-section" aria-labelledby="edit-form-heading">
+      <h2 class="visually-hidden" id="edit-form-heading">Форма редагування елемента</h2>
+
+      <form class="form" id="edit-movie-form" action="admin-edit.html" method="get">
+        <input type="hidden" name="id" value="1">
+
+        <fieldset class="form__fieldset">
+          <legend class="form__legend">Основні дані</legend>
+
+          <div class="form__row">
+            <label class="form__label" for="edit-title">Назва</label>
+            <input
+              class="form__field"
+              id="edit-title"
+              name="title"
+              type="text"
+              value="Дюна: Частина друга"
+              required
+              minlength="2"
+              maxlength="120"
+              aria-describedby="edit-title-hint"
+            >
+            <p class="form__hint" id="edit-title-hint">Від 2 до 120 символів.</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="edit-item-code">Код позиції</label>
+            <input
+              class="form__field"
+              id="edit-item-code"
+              name="itemCode"
+              type="text"
+              value="SF-001"
+              required
+              pattern="^[A-Z]{2}-[0-9]{3}$"
+              aria-describedby="edit-item-code-hint"
+            >
+            <p class="form__hint" id="edit-item-code-hint">Формат: дві великі латинські літери, дефіс і три цифри (наприклад, SF-001).</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="edit-genre">Жанр</label>
+            <select class="form__field" id="edit-genre" name="genre" required>
+              <option value="">Оберіть жанр</option>
+              <option value="sci-fi" selected>Наукова фантастика</option>
+              <option value="drama">Драма</option>
+              <option value="thriller">Трилер</option>
+              <option value="comedy">Комедія</option>
+            </select>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="edit-duration">Тривалість, хв</label>
+            <input
+              class="form__field"
+              id="edit-duration"
+              name="durationMinutes"
+              type="number"
+              value="166"
+              required
+              min="1"
+              max="600"
+              step="1"
+              aria-describedby="edit-duration-hint"
+            >
+            <p class="form__hint" id="edit-duration-hint">Ціле число хвилин від 1 до 600.</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="edit-release-date">Дата виходу</label>
+            <input
+              class="form__field"
+              id="edit-release-date"
+              name="releaseDate"
+              type="date"
+              value="2024-03-01"
+              required
+              min="1895-12-28"
+              max="2026-12-31"
+              aria-describedby="edit-release-date-hint"
+            >
+            <p class="form__hint" id="edit-release-date-hint">Дата у межах від 1895-12-28 до 2026-12-31.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__fieldset">
+          <legend class="form__legend">Опис, зображення та статус</legend>
+
+          <div class="form__row">
+            <label class="form__label" for="edit-poster">Постер</label>
+            <input
+              class="form__field"
+              id="edit-poster"
+              name="posterFile"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp,.avif"
+              aria-describedby="edit-poster-hint"
+            >
+            <p class="form__hint" id="edit-poster-hint">За потреби оберіть новий файл у форматі JPG, JPEG, PNG, WebP або AVIF.</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="edit-description">Короткий опис</label>
+            <textarea
+              class="form__field"
+              id="edit-description"
+              name="description"
+              rows="4"
+              required
+              minlength="10"
+              maxlength="1000"
+              aria-describedby="edit-description-hint"
+            >Продовження епічної адаптації роману Френка Герберта про становлення Пола Атріда серед фрименів на Арракісі.</textarea>
+            <p class="form__hint" id="edit-description-hint">Від 10 до 1000 символів.</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__choice-label" for="edit-watched">
+              <input class="form__choice" id="edit-watched" name="watched" type="checkbox" value="true" checked>
+              Переглянуто
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form__actions">
+          <button class="button button--primary" type="submit">Зберегти зміни</button>
+          <button class="button button--secondary" type="reset">Скасувати зміни</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <p class="site-footer__item">Контакти: <a href="mailto:mazhor181@gmail.com">mazhor181@gmail.com</a></p>
+    <p class="site-footer__item"><a href="admin.html">Адміністрування</a></p>
+    <p class="site-footer__item">© <time datetime="2026">2026</time> Каталог фільмів та серіалів</p>
+    <p class="site-footer__item"><a href="#top">Догори</a></p>
+  </footer>
+</body>
+</html>

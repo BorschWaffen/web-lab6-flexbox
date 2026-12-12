@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Навчальна сторінка адміністрування каталогу фільмів та серіалів: таблиця позицій і форма додавання.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <title>Адміністрування — Каталог фільмів та серіалів</title>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <p class="site-header__brand">Каталог фільмів та серіалів</p>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <form class="header-search" action="index.html" method="get" role="search">
+      <label class="visually-hidden" for="header-search-input">Швидкий пошук у каталозі</label>
+      <input class="header-search__input" id="header-search-input" name="q" type="search" placeholder="Пошук фільму або серіалу">
+      <button class="button button--primary" type="submit">Знайти</button>
+    </form>
+  </header>
+
+  <main class="page-main" id="main-content">
+    <h1>Адміністрування каталогу</h1>
+    <p>
+      Ця сторінка є навчальною імітацією адміністративного інтерфейсу. У статичному проєкті вона не захищена автентифікацією та правами доступу — справжнє розмежування ролей і перевірка даних виконуються на сервері.
+    </p>
+
+    <section class="content-section" aria-labelledby="admin-table-heading">
+      <h2 id="admin-table-heading">Позиції каталогу</h2>
+      <table class="data-table">
+        <caption class="data-table__caption">Список фільмів і серіалів каталогу з можливістю переходу до редагування</caption>
+        <thead>
+          <tr class="data-table__row">
+            <th class="data-table__header" scope="col">Назва</th>
+            <th class="data-table__header" scope="col">Категорія (жанр)</th>
+            <th class="data-table__header data-table__header--num" scope="col">Тривалість (хв)</th>
+            <th class="data-table__header" scope="col">Статус</th>
+            <th class="data-table__header" scope="col">Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="data-table__row">
+            <td class="data-table__cell">Дюна: Частина друга</td>
+            <td class="data-table__cell"><span class="badge badge--genre">Наукова фантастика</span></td>
+            <td class="data-table__cell data-table__cell--num"><data value="166">166</data></td>
+            <td class="data-table__cell"><data class="status-badge" value="true">Переглянуто</data></td>
+            <td class="data-table__cell">
+              <div class="table-actions">
+                <a class="table-actions__link" href="admin-edit.html">Редагувати Дюна: Частина друга</a>
+                <a class="table-actions__link" href="details.html">Переглянути</a>
+              </div>
+            </td>
+          </tr>
+          <tr class="data-table__row">
+            <td class="data-table__cell">Чорнобиль</td>
+            <td class="data-table__cell"><span class="badge badge--genre">Драма</span></td>
+            <td class="data-table__cell data-table__cell--num"><data value="330">330</data></td>
+            <td class="data-table__cell"><data class="status-badge" value="true">Переглянуто</data></td>
+            <td class="data-table__cell">
+              <div class="table-actions">
+                <a class="table-actions__link" href="admin-edit.html">Редагувати Чорнобиль</a>
+                <a class="table-actions__link" href="details.html">Переглянути</a>
+              </div>
+            </td>
+          </tr>
+          <tr class="data-table__row">
+            <td class="data-table__cell">Той, хто біжить по лезу 2049</td>
+            <td class="data-table__cell"><span class="badge badge--genre">Наукова фантастика</span></td>
+            <td class="data-table__cell data-table__cell--num"><data value="164">164</data></td>
+            <td class="data-table__cell"><data class="status-badge status-badge--unwatched" value="false">Не переглянуто</data></td>
+            <td class="data-table__cell">
+              <div class="table-actions">
+                <a class="table-actions__link" href="admin-edit.html">Редагувати Той, хто біжить по лезу 2049</a>
+                <a class="table-actions__link" href="details.html">Переглянути</a>
+              </div>
+            </td>
+          </tr>
+          <tr class="data-table__row">
+            <td class="data-table__cell">Острів проклятих</td>
+            <td class="data-table__cell"><span class="badge badge--genre">Трилер</span></td>
+            <td class="data-table__cell data-table__cell--num"><data value="138">138</data></td>
+            <td class="data-table__cell"><data class="status-badge" value="true">Переглянуто</data></td>
+            <td class="data-table__cell">
+              <div class="table-actions">
+                <a class="table-actions__link" href="admin-edit.html">Редагувати Острів проклятих</a>
+                <a class="table-actions__link" href="details.html">Переглянути</a>
+              </div>
+            </td>
+          </tr>
+          <tr class="data-table__row">
+            <td class="data-table__cell">Гра в імітацію</td>
+            <td class="data-table__cell"><span class="badge badge--genre">Драма</span></td>
+            <td class="data-table__cell data-table__cell--num"><data value="114">114</data></td>
+            <td class="data-table__cell"><data class="status-badge status-badge--unwatched" value="false">Не переглянуто</data></td>
+            <td class="data-table__cell">
+              <div class="table-actions">
+                <a class="table-actions__link" href="admin-edit.html">Редагувати Гра в імітацію</a>
+                <a class="table-actions__link" href="details.html">Переглянути</a>
+              </div>
+            </td>
+          </tr>
+          <tr class="data-table__row">
+            <td class="data-table__cell">Джентльмени</td>
+            <td class="data-table__cell"><span class="badge badge--genre">Комедія</span></td>
+            <td class="data-table__cell data-table__cell--num"><data value="113">113</data></td>
+            <td class="data-table__cell"><data class="status-badge" value="true">Переглянуто</data></td>
+            <td class="data-table__cell">
+              <div class="table-actions">
+                <a class="table-actions__link" href="admin-edit.html">Редагувати Джентльмени</a>
+                <a class="table-actions__link" href="details.html">Переглянути</a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="content-section" aria-labelledby="add-item-heading">
+      <h2 id="add-item-heading">Додати новий фільм або серіал</h2>
+      <p>Форма надсилається методом GET для дослідження параметрів запиту в адресному рядку та DevTools.</p>
+
+      <form class="form" id="add-movie-form" action="admin.html" method="get">
+        <fieldset class="form__fieldset">
+          <legend class="form__legend">Основні дані</legend>
+
+          <div class="form__row">
+            <label class="form__label" for="add-title">Назва</label>
+            <input
+              class="form__field"
+              id="add-title"
+              name="title"
+              type="text"
+              required
+              minlength="2"
+              maxlength="120"
+              aria-describedby="add-title-hint"
+            >
+            <p class="form__hint" id="add-title-hint">Від 2 до 120 символів.</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="add-item-code">Код позиції</label>
+            <input
+              class="form__field"
+              id="add-item-code"
+              name="itemCode"
+              type="text"
+              required
+              pattern="^[A-Z]{2}-[0-9]{3}$"
+              aria-describedby="add-item-code-hint"
+            >
+            <p class="form__hint" id="add-item-code-hint">Формат: дві великі латинські літери, дефіс і три цифри (наприклад, SF-001).</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="add-genre">Жанр</label>
+            <select class="form__field" id="add-genre" name="genre" required>
+              <option value="">Оберіть жанр</option>
+              <option value="sci-fi">Наукова фантастика</option>
+              <option value="drama">Драма</option>
+              <option value="thriller">Трилер</option>
+              <option value="comedy">Комедія</option>
+            </select>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="add-duration">Тривалість, хв</label>
+            <input
+              class="form__field"
+              id="add-duration"
+              name="durationMinutes"
+              type="number"
+              required
+              min="1"
+              max="600"
+              step="1"
+              aria-describedby="add-duration-hint"
+            >
+            <p class="form__hint" id="add-duration-hint">Ціле число хвилин від 1 до 600.</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="add-release-date">Дата виходу</label>
+            <input
+              class="form__field"
+              id="add-release-date"
+              name="releaseDate"
+              type="date"
+              required
+              min="1895-12-28"
+              max="2026-12-31"
+              aria-describedby="add-release-date-hint"
+            >
+            <p class="form__hint" id="add-release-date-hint">Дата у межах від 1895-12-28 до 2026-12-31.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__fieldset">
+          <legend class="form__legend">Опис, зображення та статус</legend>
+
+          <div class="form__row">
+            <label class="form__label" for="add-poster">Постер</label>
+            <input
+              class="form__field"
+              id="add-poster"
+              name="posterFile"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp,.avif"
+              aria-describedby="add-poster-hint"
+            >
+            <p class="form__hint" id="add-poster-hint">Допустимі формати: JPG, JPEG, PNG, WebP, AVIF.</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="add-description">Короткий опис</label>
+            <textarea
+              class="form__field"
+              id="add-description"
+              name="description"
+              rows="4"
+              required
+              minlength="10"
+              maxlength="1000"
+              aria-describedby="add-description-hint"
+            ></textarea>
+            <p class="form__hint" id="add-description-hint">Від 10 до 1000 символів.</p>
+          </div>
+
+          <div class="form__row">
+            <label class="form__choice-label" for="add-watched">
+              <input class="form__choice" id="add-watched" name="watched" type="checkbox" value="true">
+              Переглянуто
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form__actions">
+          <button class="button button--primary" type="submit">Додати</button>
+          <button class="button button--secondary" type="reset">Очистити</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <p class="site-footer__item">Контакти: <a href="mailto:mazhor181@gmail.com">mazhor181@gmail.com</a></p>
+    <p class="site-footer__item"><a href="admin.html" aria-current="page">Адміністрування</a></p>
+    <p class="site-footer__item">© <time datetime="2026">2026</time> Каталог фільмів та серіалів</p>
+    <p class="site-footer__item"><a href="#top">Догори</a></p>
+  </footer>
+</body>
+</html>

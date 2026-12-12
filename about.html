@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Інформація про навчальний проєкт «Каталог фільмів та серіалів», інструкція користування, відеоогляд та часті запитання.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <title>Про проєкт — Каталог фільмів та серіалів</title>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <p class="site-header__brand">Каталог фільмів та серіалів</p>
+    <nav class="site-nav" aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="about.html" aria-current="page">Про проєкт</a></li>
+      </ul>
+    </nav>
+    <form class="header-search" action="index.html" method="get" role="search">
+      <label class="visually-hidden" for="header-search-input">Швидкий пошук у каталозі</label>
+      <input class="header-search__input" id="header-search-input" name="q" type="search" placeholder="Пошук фільму або серіалу">
+      <button class="button button--primary" type="submit">Знайти</button>
+    </form>
+  </header>
+
+  <main class="page-main" id="main-content">
+    <h1>Про проєкт</h1>
+    <p>
+      Навчальний вебпроєкт «Каталог фільмів та серіалів» створений для систематизації стрічок за жанром, роком виходу, тривалістю та статусом перегляду. У поточній роботі компоненти скомпоновано засобами Flexbox без зміни семантики, без сітки Grid і без власного коду JavaScript.
+    </p>
+
+    <nav class="toc" aria-label="На цій сторінці">
+      <p class="toc__title">На цій сторінці:</p>
+      <ul class="toc__list">
+        <li class="toc__item"><a href="#how-to-use">Як користуватися каталогом</a></li>
+        <li class="toc__item"><a href="#upcoming-features">Майбутні можливості</a></li>
+        <li class="toc__item"><a href="#media-review">Трейлер-огляд</a></li>
+        <li class="toc__item"><a href="#faq">Часті запитання</a></li>
+        <li class="toc__item"><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+
+    <section class="content-section" id="how-to-use" aria-labelledby="how-to-use-heading">
+      <h2 id="how-to-use-heading">Як користуватися каталогом</h2>
+      <ol class="step-list">
+        <li class="step-list__item">Відкрийте сторінку <a href="index.html">Каталог</a> та скористайтеся полями пошуку, чипами жанрів або мінімальною тривалістю.</li>
+        <li class="step-list__item">Перегляньте картки стрічок із базовими даними: жанром, роком, тривалістю в хвилинах та ознакою перегляду.</li>
+        <li class="step-list__item">Натисніть на назву обраного фільму або серіалу, щоб перейти на сторінку деталей з повним описом і порівнянням версій.</li>
+        <li class="step-list__item">Використовуйте хлібні крихти або меню навігації, щоб повернутися до каталогу чи перейти в розділ «Про проєкт».</li>
+      </ol>
+    </section>
+
+    <section class="content-section" id="upcoming-features" aria-labelledby="upcoming-features-heading">
+      <h2 id="upcoming-features-heading">Майбутні можливості</h2>
+      <ul class="feature-list">
+        <li class="feature-list__item">Заміна рядів карток Flexbox на двовимірну сітку Grid у лабораторній роботі №7.</li>
+        <li class="feature-list__item">Динамічна фільтрація та сортування карток за тривалістю або роком виходу через JavaScript.</li>
+        <li class="feature-list__item">Завантаження даних та керування станом «Переглянуто» через <abbr title="Representational State Transfer Application Programming Interface">REST API</abbr>.</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="media-review" aria-labelledby="media-review-heading">
+      <h2 id="media-review-heading">Трейлер-огляд</h2>
+      <figure class="media-figure">
+        <video
+          class="media-video"
+          controls
+          width="640"
+          height="360"
+          preload="metadata"
+          poster="media/overview-poster.jpg"
+        >
+          <source src="media/trailer-review.webm" type="video/webm">
+          <source src="media/trailer-review.mp4" type="video/mp4">
+          <track kind="captions" src="media/trailer-review.uk.vtt" srclang="uk" label="Українська" default>
+          <p>
+            Ваш браузер не підтримує вбудоване відтворення відео.
+            <a href="media/trailer-review.mp4">Завантажте відеофайл (MP4)</a> або перегляньте субтитри у форматі <a href="media/trailer-review.uk.vtt">WebVTT</a>.
+          </p>
+        </video>
+        <figcaption class="media-figure__caption">Короткий відеоогляд добірки фільмів та серіалів каталогу (з українськими субтитрами)</figcaption>
+      </figure>
+    </section>
+
+    <section class="content-section" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Часті запитання</h2>
+
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-item__summary">Як перемикається світла та темна тема?</summary>
+        <p class="faq-item__text">
+          Тема автоматично підлаштовується під системні налаштування через медіазапит prefers-color-scheme: dark і перевизначення кастомних властивостей без зміни правил компонентів.
+        </p>
+      </details>
+
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-item__summary">Як працюють чипи жанрів у фільтрах каталогу?</summary>
+        <p class="faq-item__text">
+          Чипи побудовані на звичайних перемикачах input[type="radio"] усередині fieldset з legend, розташовані в рядок з перенесенням через Flexbox і доступні з клавіатури стрілками.
+        </p>
+      </details>
+
+      <details class="faq-item" name="faq-accordion">
+        <summary class="faq-item__summary">Чому нижня частина карток вирівняна по одному рівню?</summary>
+        <p class="faq-item__text">
+          Картка має flex-direction: column, а блок нижньої частини використовує margin-block-start: auto, що поглинає вільний простір усередині картки.
+        </p>
+      </details>
+    </section>
+
+    <section class="content-section" id="contacts" aria-labelledby="contacts-heading">
+      <h2 id="contacts-heading">Контакти</h2>
+      <address class="contact-card">
+        Автор проєкту: Студент групи КН-43<br>
+        Електронна пошта: <a href="mailto:student@example.com">student@example.com</a>
+      </address>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <p class="site-footer__item">Контакти: <a href="mailto:mazhor181@gmail.com">mazhor181@gmail.com</a></p>
+    <p class="site-footer__item"><a href="admin.html">Адміністрування</a></p>
+    <p class="site-footer__item">© <time datetime="2026">2026</time> Каталог фільмів та серіалів</p>
+    <p class="site-footer__item"><a href="#top">Догори</a></p>
+  </footer>
+</body>
+</html>
